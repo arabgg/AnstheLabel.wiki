@@ -18,3 +18,108 @@
 - Next step:
   - Tambahkan factory (`TransaksiModelFactory`, `MetodeModelFactory`).
   - Perbaiki error 500 di beberapa route & view.
+
+# 🧪 ProdukTest
+
+**Status:** ✅ Semua test lulus (8/8).  
+
+### Skenario yang diuji
+- Create produk (minimal fields, gagal jika nama kosong, gagal jika harga bukan angka).
+- Index menampilkan data.
+- Show menampilkan detail.
+- Update produk (sukses, gagal nama kosong).
+- Delete produk.
+
+### Hasil
+- Tests: 8 passed (27 assertions)  
+- Duration: 6.79s
+
+# 🧪 KategoriTest
+
+**Status:** ✅ Semua test lulus (8/8).  
+
+### Skenario yang diuji
+- Create kategori (sukses, gagal nama kosong, gagal nama terlalu panjang).
+- Index menampilkan data.
+- Show menampilkan detail.
+- Update kategori (sukses, gagal nama kosong).
+- Delete kategori.
+
+### Hasil
+- Tests: 8 passed (29 assertions)  
+- Duration: 0.42s
+
+# 🧪 UkuranTest
+
+**Status:** ⚠️ 8 lulus, 1 gagal.  
+
+### Detail kegagalan
+- ❌ `create ukuran sukses tanpa deskripsi`  
+  - Expected: redirect (201/302)  
+  - Actual: 500 Internal Server Error  
+
+### Saran perbaikan
+- Periksa validasi `deskripsi` di controller/migration (apakah field wajib?).  
+- Pastikan seeding data sesuai kebutuhan.
+
+### Hasil
+- Tests: 1 failed, 8 passed (30 assertions)  
+- Duration: 4.08s
+
+# 🧪 WarnaTest
+
+**Status:** ✅ Semua test lulus (11/11).  
+
+### Skenario yang diuji
+- Validasi create warna (hex kosong, nama kosong, terlalu panjang).
+- Index & show data.
+- Update warna (sukses & gagal).
+- Delete warna.
+
+### Hasil
+- Tests: 11 passed (40 assertions)  
+- Duration: 0.54s
+
+# 🧪 LandingPageTest
+
+**Status:** ❌ 4 lulus, 6 gagal.  
+
+### Detail kegagalan
+- Collection page (filter & pencarian) → response 500 (expected 200).  
+- About page → response 500.  
+- Detail produk page → response 500.  
+- Cek invoice sukses → `TransaksiModelFactory` tidak ditemukan.  
+- Transaksi page → `TransaksiModelFactory` tidak ditemukan.  
+
+### Saran perbaikan
+- Tambahkan factory untuk `TransaksiModel`.  
+- Periksa view:  
+  - `home.collection.index`  
+  - `home.about.index`  
+  - `home.detail.index`  
+- Validasi routing untuk `collection`, `about`, `detail.show`.
+
+### Hasil
+- Tests: 6 failed, 4 passed (16 assertions)  
+- Duration: 3.80s
+
+# 🧪 CheckoutTest
+
+**Status:** ❌ 4 lulus, 4 gagal.  
+
+### Detail kegagalan
+- Cart page → response 500 (expected 200).  
+- Checkout page → response 500 (expected 200).  
+- Payment page → `MetodeModelFactory` tidak ditemukan.  
+- Process payment → `MetodeModelFactory` tidak ditemukan.  
+
+### Saran perbaikan
+- Buat factory untuk `MetodeModel`.  
+- Periksa view:  
+  - `home.cart.index`  
+  - `home.checkout.form`  
+- Pastikan data dummy cart tersedia saat test dijalankan.
+
+### Hasil
+- Tests: 4 failed, 4 passed (13 assertions)  
+- Duration: 2.22s
