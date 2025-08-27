@@ -19,7 +19,7 @@
   - Tambahkan factory (`TransaksiModelFactory`, `MetodeModelFactory`).
   - Perbaiki error 500 di beberapa route & view.
 
-# 🧪 ProdukTest
+## 🧪 ProdukTest
 
 **Status:** ✅ Semua test lulus (8/8).  
 
@@ -34,7 +34,7 @@
 - Tests: 8 passed (27 assertions)  
 - Duration: 6.79s
 
-# 🧪 KategoriTest
+## 🧪 KategoriTest
 
 **Status:** ✅ Semua test lulus (8/8).  
 
@@ -49,7 +49,7 @@
 - Tests: 8 passed (29 assertions)  
 - Duration: 0.42s
 
-# 🧪 UkuranTest
+## 🧪 UkuranTest
 
 **Status:** ⚠️ 8 lulus, 1 gagal.  
 
@@ -66,7 +66,7 @@
 - Tests: 1 failed, 8 passed (30 assertions)  
 - Duration: 4.08s
 
-# 🧪 WarnaTest
+## 🧪 WarnaTest
 
 **Status:** ✅ Semua test lulus (11/11).  
 
@@ -80,7 +80,7 @@
 - Tests: 11 passed (40 assertions)  
 - Duration: 0.54s
 
-# 🧪 LandingPageTest
+## 🧪 LandingPageTest
 
 **Status:** ❌ 4 lulus, 6 gagal.  
 
@@ -103,7 +103,7 @@
 - Tests: 6 failed, 4 passed (16 assertions)  
 - Duration: 3.80s
 
-# 🧪 CheckoutTest
+## 🧪 CheckoutTest
 
 **Status:** ❌ 4 lulus, 4 gagal.  
 
