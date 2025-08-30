@@ -21,18 +21,28 @@
 
 ## 🧪 ProdukTest
 
-**Status:** ✅ Semua test lulus (8/8).  
+**Status:** ✅ Semua test lulus (11/11).  
 
 ### Skenario yang diuji
-- Create produk (minimal fields, gagal jika nama kosong, gagal jika harga bukan angka).
-- Index menampilkan data.
-- Show menampilkan detail.
-- Update produk (sukses, gagal nama kosong).
-- Delete produk.
+- Create produk:
+  - sukses (minimal fields)
+  - gagal jika nama kosong
+  - gagal jika harga bukan angka
+- Index menampilkan data
+- Show produk:
+  - sukses (detail tampil)
+  - gagal ketika produk tidak ada
+- Update produk:
+  - sukses
+  - gagal ketika nama kosong
+  - gagal ketika produk tidak ada
+- Delete produk:
+  - sukses
+  - gagal ketika produk tidak ada
 
 ### Hasil
-- Tests: 8 passed (27 assertions)  
-- Duration: 6.79s
+- Tests: 11 passed (31 assertions)  
+- Duration: 0.96s
 
 ## 🧪 KategoriTest
 
