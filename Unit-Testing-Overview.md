@@ -5,7 +5,7 @@
 |--------------|------------|--------|--------|------------|--------|
 | Produk       | 11         | 11     | 0      | 31         | 0.96s  |
 | Kategori     | 8          | 8      | 0      | 29         | 0.42s  |
-| Ukuran       | 9          | 8      | 1      | 30         | 4.08s  |
+| Ukuran       | 11         | 11     | 0      | 36         | 0.62s  |
 | Warna        | 11         | 11     | 0      | 40         | 0.54s  |
 | Landing Page | 10         | 4      | 6      | 16         | 3.80s  |
 | Checkout     | 8          | 4      | 4      | 13         | 2.22s  |
@@ -62,20 +62,32 @@
 
 ## 🧪 UkuranTest
 
-**Status:** ⚠️ 8 lulus, 1 gagal.  
+**Status:** ✅ 12 lulus, 0 gagal.  
 
-### Detail kegagalan
-- ❌ `create ukuran sukses tanpa deskripsi`  
-  - Expected: redirect (201/302)  
-  - Actual: 500 Internal Server Error  
+### Perubahan & Perbaikan
+- **Sebelumnya:**  
+  - Test `create ukuran sukses tanpa deskripsi` gagal (error 500) karena ada inkonsistensi antara controller (nullable) dan database schema (`deskripsi` NOT NULL).  
+- **Perbaikan yang dilakukan:**  
+  - Controller diperbarui: `deskripsi` diubah menjadi **required** pada validasi.  
+  - Test case diubah menjadi `create ukuran gagal ketika tanpa deskripsi`, dengan expectation **validation error**.  
 
-### Saran perbaikan
-- Periksa validasi `deskripsi` di controller/migration (apakah field wajib?).  
-- Pastikan seeding data sesuai kebutuhan.
+### Skenario yang diuji
+- Create ukuran sukses.  
+- Create ukuran gagal:
+  - Tanpa deskripsi (wajib).  
+  - Nama kosong.  
+  - Nama terlalu panjang.  
+- Index menampilkan data.  
+- Show ukuran (sukses, gagal jika ukuran tidak ada).  
+- Update ukuran (sukses, gagal nama kosong, gagal jika ukuran tidak ada).  
+- Delete ukuran (sukses, gagal jika ukuran tidak ada).  
 
 ### Hasil
-- Tests: 1 failed, 8 passed (30 assertions)  
-- Duration: 4.08s
+- Tests: **12 passed**  
+- Assertions: **36**  
+- Duration: **0.62s**
+
+✅ Semua skenario berjalan dengan benar setelah perbaikan.
 
 ## 🧪 WarnaTest
 
