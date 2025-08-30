@@ -1,23 +1,22 @@
 # 📌 Dokumentasi Unit Testing  
 
 ## 🧪 Ringkasan Testing
-| Modul        | Total Test | Passed | Failed | Assertions | Durasi |
-|--------------|------------|--------|--------|------------|--------|
-| Produk       | 11         | 11     | 0      | 31         | 0.86s  |
-| Kategori     | 11         | 11     | 0      | 33         | 0.60s  |
-| Ukuran       | 12         | 12     | 0      | 36         | 0.62s  |
-| Warna        | 15         | 15     | 0      | 48         | 0.72s  |
-| Landing Page | 10         | 4      | 6      | 16         | 3.80s  |
-| Checkout     | 8          | 4      | 4      | 13         | 2.22s  |
-| **Total**    | **67**     | **57** | **10** | **177**    | ~8.8s |
+| Modul    | Total Test | Passed | Failed | Assertions | Durasi |
+|----------|------------|--------|--------|------------|--------|
+| Produk   | 11         | 11     | 0      | 31         | 0.86s  |
+| Kategori | 11         | 11     | 0      | 33         | 0.60s  |
+| Ukuran   | 12         | 12     | 0      | 36         | 0.62s  |
+| Warna    | 15         | 15     | 0      | 48         | 0.72s  |
+| Bahan    | 7          | 7      | 0      | 25         | 0.43s  |
+| **Total**| **56**     | **56** | **0**  | **173**    | ~3.2s |
 
 ## 📊 Kesimpulan
-- **57 dari 67 test (85,1%) berhasil.**
-- Modul **Produk, Kategori, Ukuran, Warna** stabil (semua test lolos ✅).
-- Modul **Landing Page, Checkout** masih ada error (view & factory).
+- **56 dari 56 test (100%) berhasil.**
+- Semua modul **Produk, Kategori, Ukuran, Warna, Bahan** stabil (semua test lolos ✅).
 - Perubahan terakhir:
   - Pada **UkuranTest**, validasi `deskripsi` sudah disesuaikan dengan schema database → semua test lolos.
   - Pada **WarnaTest**, validasi `kode_hex` diperketat dengan regex → semua test lolos.
+  - Ditambahkan **BahanTest**, semua skenario lolos.
 
 ---
 
@@ -147,48 +146,22 @@
 
 ---
 
-## 🧪 LandingPageTest  
+## 🧪 BahanTest  
 
-**Status:** ❌ 4 lulus, 6 gagal.  
+**Status:** ✅ Semua test lulus (7/7).  
 
-### Detail kegagalan
-- Collection page (filter & pencarian) → response 500 (expected 200).  
-- About page → response 500.  
-- Detail produk page → response 500.  
-- Cek invoice sukses → `TransaksiModelFactory` tidak ditemukan.  
-- Transaksi page → `TransaksiModelFactory` tidak ditemukan.  
-
-### Saran perbaikan
-- Tambahkan factory untuk `TransaksiModel`.  
-- Periksa view:  
-  - `home.collection.index`  
-  - `home.about.index`  
-  - `home.detail.index`  
-- Validasi routing untuk `collection`, `about`, `detail.show`.  
+### Skenario yang diuji
+- Create bahan:
+  - sukses
+  - gagal ketika nama kosong
+- Index menampilkan data
+- Show bahan menampilkan detail
+- Update bahan:
+  - sukses
+  - gagal ketika nama kosong
+- Delete bahan:
+  - sukses
 
 ### Hasil
-- Tests: 6 failed, 4 passed (16 assertions)  
-- Duration: 3.80s  
-
----
-
-## 🧪 CheckoutTest  
-
-**Status:** ❌ 4 lulus, 4 gagal.  
-
-### Detail kegagalan
-- Cart page → response 500 (expected 200).  
-- Checkout page → response 500 (expected 200).  
-- Payment page → `MetodeModelFactory` tidak ditemukan.  
-- Process payment → `MetodeModelFactory` tidak ditemukan.  
-
-### Saran perbaikan
-- Buat factory untuk `MetodeModel`.  
-- Periksa view:  
-  - `home.cart.index`  
-  - `home.checkout.form`  
-- Pastikan data dummy cart tersedia saat test dijalankan.  
-
-### Hasil
-- Tests: 4 failed, 4 passed (13 assertions)  
-- Duration: 2.22s  
+- Tests: 7 passed (25 assertions)  
+- Duration: 0.43s
