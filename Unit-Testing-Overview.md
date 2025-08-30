@@ -3,22 +3,21 @@
 ## 🧪 Ringkasan Testing
 | Modul        | Total Test | Passed | Failed | Assertions | Durasi |
 |--------------|------------|--------|--------|------------|--------|
-| Produk       | 11         | 11     | 0      | 31         | 0.96s  |
-| Kategori     | 8          | 8      | 0      | 29         | 0.42s  |
-| Ukuran       | 11         | 11     | 0      | 36         | 0.62s  |
+| Produk       | 11         | 11     | 0      | 31         | 0.86s  |
+| Kategori     | 11         | 11     | 0      | 33         | 0.60s  |
+| Ukuran       | 12         | 12     | 0      | 36         | 0.62s  |
 | Warna        | 11         | 11     | 0      | 40         | 0.54s  |
 | Landing Page | 10         | 4      | 6      | 16         | 3.80s  |
 | Checkout     | 8          | 4      | 4      | 13         | 2.22s  |
-| **Total**    | **57**     | **46** | **11** | **159**    | ~12.0s |
+| **Total**    | **63**     | **53** | **10** | **169**    | ~8.6s |
 
 ## 📊 Kesimpulan
-- **46 dari 57 test (80,7%) berhasil.**
-- Modul **Produk, Kategori, Warna** stabil (semua test lolos).
-- Modul **Ukuran, LandingPage, Checkout** masih butuh perbaikan (validasi, view, factory).
-- Next step:
-  - Tambahkan factory (`TransaksiModelFactory`, `MetodeModelFactory`).
-  - Perbaiki error 500 di beberapa route & view.
-  - Cek validasi field opsional pada modul Ukuran.
+- **53 dari 63 test (84,1%) berhasil.**
+- Modul **Produk, Kategori, Ukuran, Warna** stabil (semua test lolos ✅).
+- Modul **Landing Page, Checkout** masih ada error (view & factory).
+- Perubahan terakhir:
+  - Pada **UkuranTest**, validasi `deskripsi` sudah disesuaikan dengan schema database → semua test lolos.
+
 
 ## 🧪 ProdukTest
 
