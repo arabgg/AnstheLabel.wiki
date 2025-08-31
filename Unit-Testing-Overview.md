@@ -1,22 +1,29 @@
 # 📌 Dokumentasi Unit Testing  
 
 ## 🧪 Ringkasan Testing
-| Modul    | Total Test | Passed | Failed | Assertions | Durasi |
-|----------|------------|--------|--------|------------|--------|
-| Produk   | 11         | 11     | 0      | 31         | 0.86s  |
-| Kategori | 11         | 11     | 0      | 33         | 0.60s  |
-| Ukuran   | 12         | 12     | 0      | 36         | 0.62s  |
-| Warna    | 15         | 15     | 0      | 48         | 0.72s  |
-| Bahan    | 7          | 7      | 0      | 25         | 0.43s  |
-| **Total**| **56**     | **56** | **0**  | **173**    | ~3.2s |
+| Modul             | Total Test | Passed | Failed | Assertions | Durasi |
+|-------------------|------------|--------|--------|------------|--------|
+| Produk            | 11         | 11     | 0      | 31         | 0.86s  |
+| Kategori          | 11         | 11     | 0      | 33         | 0.60s  |
+| Ukuran            | 12         | 12     | 0      | 36         | 0.62s  |
+| Warna             | 15         | 15     | 0      | 48         | 0.72s  |
+| Bahan             | 7          | 7      | 0      | 25         | 0.43s  |
+| Metode Pembayaran | 9          | 9      | 0      | 17         | 1.63s  |
+| Customer          | 16         | 16     | 0      | 16         | 1.78s  |
+| Transaksi         | 9          | 2      | 7      | 9          | 1.75s  |
+| **Total**         | **90**     | **83** | **7**  | **215**    | ~7.7s  |
 
 ## 📊 Kesimpulan
-- **56 dari 56 test (100%) berhasil.**
-- Semua modul **Produk, Kategori, Ukuran, Warna, Bahan** stabil (semua test lolos ✅).
+- **83 dari 90 test (92,2%) berhasil.**
+- Semua modul **Produk, Kategori, Ukuran, Warna, Bahan, Metode Pembayaran, Customer** stabil (semua test lolos ✅).
+- Modul **Transaksi** masih gagal (7 test gagal), penyebab utama adalah route `/admin/transaksi` belum tersedia.
 - Perubahan terakhir:
-  - Pada **UkuranTest**, validasi `deskripsi` sudah disesuaikan dengan schema database → semua test lolos.
-  - Pada **WarnaTest**, validasi `kode_hex` diperketat dengan regex → semua test lolos.
+  - Pada **UkuranTest**, validasi `deskripsi` dijadikan required agar konsisten dengan schema → semua test lolos.
+  - Pada **WarnaTest**, validasi `kode_hex` diperbaiki dengan regex → semua test lolos.
   - Ditambahkan **BahanTest**, semua skenario lolos.
+  - Ditambahkan **MetodePembayaranTest**, perbaikan validasi unique (tabel & kolom pakai underscore, bukan strip).
+  - Ditambahkan **CustomerTest**, error pada route cart & checkout sudah diperbaiki → semua test lolos.
+  - **TransaksiTest** masih gagal karena belum ada route/controller untuk transaksi di area admin.
 
 ---
 
