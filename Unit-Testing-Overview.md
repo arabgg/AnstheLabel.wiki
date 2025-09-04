@@ -280,7 +280,7 @@ Selain automated testing dengan PHPUnit, dilakukan juga manual testing. Berikut 
 ### Temuan Manual
 - ❌ **Sorting data di dashboard** belum berfungsi.  
 - ❌ **Export data penjualan** belum tersedia.  
-- ❌ **Dropdown menghilang** ketika masuk ke menu *Metode Pembayaran*.  
+- ❌ **Dropdown menghilang** ketika masuk ke menu *List Pesanan*.  
 - ❌ **Halaman login** mengalami kerusakan tata letak (overlay) setelah login berhasil (saat muncul notifikasi).  
 - ❌ **Logo ANSTHELABEL pada admin** jika diklik mengarah ke halaman utama customer, seharusnya tetap ke halaman utama admin.  
 - ❌ **Logout admin** tidak ada konfirmasi. Seharusnya muncul pop-up konfirmasi apakah user memang ingin logout.  
