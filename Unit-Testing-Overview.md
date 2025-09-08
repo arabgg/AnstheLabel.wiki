@@ -3,27 +3,28 @@
 ## 🧪 Ringkasan Testing
 | Modul             | Total Test | Passed | Failed | Assertions | Durasi |
 |-------------------|------------|--------|--------|------------|--------|
-| Produk            | 11         | 11     | 0      | 31         | 0.86s  |
-| Kategori          | 11         | 11     | 0      | 33         | 0.60s  |
-| Ukuran            | 12         | 12     | 0      | 36         | 0.62s  |
-| Warna             | 15         | 15     | 0      | 48         | 0.72s  |
-| Bahan             | 7          | 7      | 0      | 25         | 0.43s  |
-| Metode Pembayaran | 9          | 9      | 0      | 17         | 1.63s  |
-| Transaksi         | 9          | 2      | 7      | 9          | 1.75s  |
-| Customer          | 16         | 16     | 0      | 16         | 1.78s  |
-| **Total**         | **90**     | **83** | **7**  | **215**    | ~7.7s  |
+| Produk            | 11         | 11     | 0      | 31         | 0.89s  |
+| Kategori          | 11         | 11     | 0      | 31         | 0.54s  |
+| Ukuran            | 12         | 12     | 0      | 34         | 0.54s  |
+| Warna             | 11         | 11     | 0      | 35         | 0.54s  |
+| Bahan             | 7          | 7      | 0      | 24         | 0.45s  |
+| Metode Pembayaran | 9          | 9      | 0      | 17         | 1.49s  |
+| Pesanan           | 6          | 6      | 0      | 14         | 1.42s  |
+| Banner            | 6          | 6      | 0      | 13         | 1.37s  |
+| Customer          | 16         | 16     | 0      | 16         | 1.54s  |
+| **Total**         | **89**     | **89** | **0**  | **215**    | ~8.8s  |
 
 ## 📊 Kesimpulan
-- **83 dari 90 test (92,2%) berhasil.**
-- Semua modul **Produk, Kategori, Ukuran, Warna, Bahan, Metode Pembayaran, Customer** stabil (semua test lolos ✅).
-- Modul **Transaksi** masih gagal (7 test gagal), penyebab utama adalah route `/admin/transaksi` belum tersedia.
+- **Semua 89 test berhasil (100%)** ✅.
+- Semua modul **stabil** tanpa kegagalan.
 - Perubahan terakhir:
   - Pada **UkuranTest**, validasi `deskripsi` dijadikan required agar konsisten dengan schema → semua test lolos.
   - Pada **WarnaTest**, validasi `kode_hex` diperbaiki dengan regex → semua test lolos.
   - Ditambahkan **BahanTest**, semua skenario lolos.
   - Ditambahkan **MetodePembayaranTest**, perbaikan validasi unique (tabel & kolom pakai underscore, bukan strip).
-  - Ditambahkan **CustomerTest**, error pada route cart & checkout sudah diperbaiki → semua test lolos.
-  - **TransaksiTest** masih gagal karena belum ada route/controller untuk transaksi di area admin.
+  - Ditambahkan **PesananTest**, semua test lolos.
+  - Ditambahkan **BannerTest**, semua test lolos.
+  - Ditambahkan **CustomerTest**, semua test lolos.
 
 ---
 
@@ -50,7 +51,7 @@
 
 ### Hasil
 - Tests: 11 passed (31 assertions)  
-- Duration: 0.96s  
+- Duration: 0.89s  
 
 ---
 
@@ -68,11 +69,14 @@
 - Update kategori:
   - sukses
   - gagal nama kosong
-- Delete kategori
+  - gagal ketika kategori tidak ada
+- Delete kategori:
+  - sukses
+  - gagal ketika kategori tidak ada
 
 ### Hasil
-- Tests: 11 passed (33 assertions)  
-- Duration: 0.60s  
+- Tests: 11 passed (31 assertions)  
+- Duration: 0.54s  
 
 ---
 
@@ -106,18 +110,18 @@
   - gagal ketika ukuran tidak ada
 
 ### Hasil
-- Tests: 12 passed (36 assertions)  
-- Duration: 0.62s  
+- Tests: 12 passed (34 assertions)  
+- Duration: 0.54s  
 
 ---
 
 ## 🧪 WarnaTest  
 
-**Status:** ✅ Semua test lulus (15/15).  
+**Status:** ✅ Semua test lulus (11/11).  
 
 ### Perubahan & Perbaikan
 - **Sebelumnya:**  
-  - Test `create warna gagal ketika kode hex terlalu panjang` dan `create warna gagal ketika kode hex format salah` gagal karena validasi tidak sesuai.  
+  - Test validasi `kode_hex` gagal karena regex tidak sesuai.  
 - **Perbaikan:**  
   - Menambahkan validasi regex di controller:  
     ```php
@@ -131,25 +135,21 @@
   - sukses
   - gagal kode hex kosong
   - gagal nama warna kosong
-  - gagal kode hex terlalu panjang
   - gagal kode hex format salah
-  - gagal nama warna terlalu panjang
 - Index warna menampilkan data
 - Show warna:
-  - sukses
-  - gagal ketika warna tidak ada
+  - sukses (via ajax)
+  - redirect ke index ketika non-ajax
 - Update warna:
   - sukses
   - gagal kode hex kosong
-  - gagal nama warna kosong
-  - gagal ketika warna tidak ada
 - Delete warna:
   - sukses
   - gagal ketika warna tidak ada
 
 ### Hasil
-- Tests: 15 passed (48 assertions)  
-- Duration: 0.72s  
+- Tests: 11 passed (35 assertions)  
+- Duration: 0.54s  
 
 ---
 
@@ -170,8 +170,8 @@
   - sukses
 
 ### Hasil
-- Tests: 7 passed (25 assertions)  
-- Duration: 0.43s
+- Tests: 7 passed (24 assertions)  
+- Duration: 0.45s
 
 ---
 
@@ -209,30 +209,44 @@
 
 ### Hasil
 - Tests: 9 passed (17 assertions)  
-- Duration: 1.63s  
+- Duration: 1.49s  
 
 ---
 
-## 🧪 TransaksiTest  
+## 🧪 PesananTest  
 
-**Status:** ❌ Gagal (7 gagal, 2 lolos).  
+**Status:** ✅ Semua test lulus (6/6).  
 
-### Analisis Masalah
-- **Sebelumnya:**  
-  - Sebagian besar request ke `/admin/transaksi` gagal (404).  
-  - Validasi gagal karena request tidak sampai ke controller.  
-  - Test `show transaksi` gagal (500) karena route salah.  
+### Skenario yang diuji
+- Admin bisa:
+  - melihat daftar pesanan
+  - melihat detail pesanan
+  - update status pembayaran (valid & invalid)
+  - update status transaksi (valid & invalid)
 
-- **Akar masalah:**  
-  - Route `/admin/transaksi` (GET, POST, PUT, DELETE) belum terdaftar di `web.php`.  
-  - Tidak ada `TransaksiController` di area admin untuk menangani CRUD transaksi.  
+### Hasil
+- Tests: 6 passed (14 assertions)  
+- Duration: 1.42s  
 
-### Perbaikan yang dilakukan
-- Tambahkan route resource di dalam group admin:  
-  ```php
-  Route::prefix('admin')->middleware(['auth'])->group(function () {
-      Route::resource('transaksi', TransaksiController::class);
-  });
+---
+
+## 🧪 BannerTest  
+
+**Status:** ✅ Semua test lulus (6/6).  
+
+### Skenario yang diuji
+- Admin bisa:
+  - melihat daftar banner
+  - melihat detail banner
+  - melihat form edit banner
+  - update banner dengan file valid
+- Admin gagal:
+  - update banner dengan file tidak valid
+  - update banner tanpa file  
+
+### Hasil
+- Tests: 6 passed (13 assertions)  
+- Duration: 1.37s  
 
 ---
 
@@ -269,7 +283,7 @@
 
 ### Hasil
 - Tests: 16 passed (16 assertions)  
-- Duration: 1.78s  
+- Duration: 1.54s  
 
 ---
 
@@ -280,7 +294,7 @@ Selain automated testing dengan PHPUnit, dilakukan juga manual testing. Berikut 
 ### Temuan Manual
 - ❌ **Sorting data di dashboard** belum berfungsi.  
 - ❌ **Export data penjualan** belum tersedia.  
-- ❌ **Dropdown menghilang** ketika masuk ke menu *List Pesanan*.  
+- ❌ **Dropdown menghilang** ketika masuk ke menu *Metode Pembayaran*.  
 - ❌ **Halaman login** mengalami kerusakan tata letak (overlay) setelah login berhasil (saat muncul notifikasi).  
 - ❌ **Logo ANSTHELABEL pada admin** jika diklik mengarah ke halaman utama customer, seharusnya tetap ke halaman utama admin.  
 - ❌ **Logout admin** tidak ada konfirmasi. Seharusnya muncul pop-up konfirmasi apakah user memang ingin logout.  
