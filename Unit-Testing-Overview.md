@@ -3,19 +3,19 @@
 ## 🧪 Ringkasan Testing
 | Modul             | Total Test | Passed | Failed | Assertions | Durasi |
 |-------------------|------------|--------|--------|------------|--------|
-| Produk            | 11         | 11     | 0      | 31         | 0.89s  |
-| Kategori          | 11         | 11     | 0      | 31         | 0.54s  |
-| Ukuran            | 12         | 12     | 0      | 34         | 0.54s  |
-| Warna             | 11         | 11     | 0      | 35         | 0.54s  |
-| Bahan             | 7          | 7      | 0      | 24         | 0.45s  |
-| Metode Pembayaran | 9          | 9      | 0      | 17         | 1.49s  |
-| Pesanan           | 6          | 6      | 0      | 14         | 1.42s  |
-| Banner            | 6          | 6      | 0      | 13         | 1.37s  |
-| Customer          | 16         | 16     | 0      | 16         | 1.54s  |
-| **Total**         | **89**     | **89** | **0**  | **215**    | ~8.8s  |
+| Produk            | 11         | 11     | 0      | 31         | 1.46s  |
+| Kategori          | 11         | 11     | 0      | 31         | 0.84s  |
+| Ukuran            | 12         | 12     | 0      | 34         | 0.75s  |
+| Warna             | 11         | 11     | 0      | 35         | 0.75s  |
+| Bahan             | 7          | 7      | 0      | 24         | 0.63s  |
+| Metode Pembayaran | 9          | 9      | 0      | 17         | 1.75s  |
+| Pesanan           | 4          | 4      | 0      | 9          | 1.51s  |
+| Banner            | 6          | 6      | 0      | 13         | 1.76s  |
+| Customer          | 13         | 13     | 0      | 13         | 1.69s  |
+| **Total**         | **84**     | **84** | **0**  | **207**    | ~10.4s |
 
 ## 📊 Kesimpulan
-- **Semua 89 test berhasil (100%)** ✅.
+- **Semua 84 test berhasil (100%)** ✅.
 - Semua modul **stabil** tanpa kegagalan.
 - Perubahan terakhir:
   - Pada **UkuranTest**, validasi `deskripsi` dijadikan required agar konsisten dengan schema → semua test lolos.
@@ -51,7 +51,7 @@
 
 ### Hasil
 - Tests: 11 passed (31 assertions)  
-- Duration: 0.89s  
+- Duration: 1.46s  
 
 ---
 
@@ -65,7 +65,9 @@
   - gagal nama kosong
   - gagal nama terlalu panjang
 - Index menampilkan data
-- Show menampilkan detail
+- Show kategori:
+  - sukses (detail tampil)
+  - gagal ketika kategori tidak ada
 - Update kategori:
   - sukses
   - gagal nama kosong
@@ -76,7 +78,7 @@
 
 ### Hasil
 - Tests: 11 passed (31 assertions)  
-- Duration: 0.54s  
+- Duration: 0.84s  
 
 ---
 
@@ -111,7 +113,7 @@
 
 ### Hasil
 - Tests: 12 passed (34 assertions)  
-- Duration: 0.54s  
+- Duration: 0.75s  
 
 ---
 
@@ -149,7 +151,7 @@
 
 ### Hasil
 - Tests: 11 passed (35 assertions)  
-- Duration: 0.54s  
+- Duration: 0.75s  
 
 ---
 
@@ -171,7 +173,7 @@
 
 ### Hasil
 - Tests: 7 passed (24 assertions)  
-- Duration: 0.45s
+- Duration: 0.63s  
 
 ---
 
@@ -209,24 +211,25 @@
 
 ### Hasil
 - Tests: 9 passed (17 assertions)  
-- Duration: 1.49s  
+- Duration: 1.75s  
 
 ---
 
 ## 🧪 PesananTest  
 
-**Status:** ✅ Semua test lulus (6/6).  
+**Status:** ✅ Semua test lulus (4/4).  
 
 ### Skenario yang diuji
 - Admin bisa:
   - melihat daftar pesanan
   - melihat detail pesanan
-  - update status pembayaran (valid & invalid)
-  - update status transaksi (valid & invalid)
+  - update status transaksi dengan data valid
+- Admin gagal:
+  - update status transaksi dengan data tidak valid
 
 ### Hasil
-- Tests: 6 passed (14 assertions)  
-- Duration: 1.42s  
+- Tests: 4 passed (9 assertions)  
+- Duration: 1.51s  
 
 ---
 
@@ -246,22 +249,13 @@
 
 ### Hasil
 - Tests: 6 passed (13 assertions)  
-- Duration: 1.37s  
+- Duration: 1.76s  
 
 ---
 
 ## 🧪 CustomerTest  
 
-**Status:** ✅ Semua test lulus (16/16).  
-
-### Perubahan & Perbaikan
-- **Sebelumnya:**  
-  - `customer bisa menambah produk ke cart` gagal (404) → route `/cart/add` tidak ditemukan.  
-  - `customer bisa melihat form checkout` & `customer bisa melihat form pembayaran` gagal (302) → redirect karena cart kosong.  
-- **Perbaikan:**  
-  - Menambahkan produk terlebih dahulu dalam test agar `cart/add` valid.  
-  - Memastikan route `/cart/add` sudah ada di `web.php`.  
-  - Mengubah assertion untuk checkout & pembayaran agar menerima `200` atau `302` sesuai logika aplikasi.  
+**Status:** ✅ Semua test lulus (13/13).  
 
 ### Skenario yang diuji
 - Customer bisa:
@@ -269,7 +263,8 @@
   - melihat collection
   - melihat about
   - melihat detail produk
-  - melihat invoice & cek invoice
+  - melihat invoice
+  - cek invoice
   - melihat detail transaksi
   - menambah produk ke cart
   - melihat cart
@@ -277,13 +272,10 @@
   - remove cart
   - melihat form checkout
   - simpan checkout
-  - melihat form pembayaran
-  - proses pembayaran
-  - melihat halaman sukses pembayaran  
 
 ### Hasil
-- Tests: 16 passed (16 assertions)  
-- Duration: 1.54s  
+- Tests: 13 passed (13 assertions)  
+- Duration: 1.69s  
 
 ---
 
@@ -293,9 +285,8 @@ Selain automated testing dengan PHPUnit, dilakukan juga manual testing. Berikut 
 
 ### Temuan Manual
 - ❌ **Export data penjualan** belum tersedia.  
-- ❌ **Optimasi setiap halaman admin** agar semua halaman jika saat melakukan create, update, delete langsung otomatis refresh tanpa harus refresh manual
-- ❌ **label** edit dan hapus pada menu "Produk" admin, muncul ketika di refresh
-  
+- ❌ **Optimasi setiap halaman admin** agar semua halaman jika saat melakukan create, update, delete langsung otomatis refresh tanpa harus refresh manual.  
+- ❌ **Label edit dan hapus** pada menu "Produk" admin hanya muncul setelah halaman direfresh.  
 
 ### Catatan
 - Semua poin di atas bersifat *UI/UX issue* dan belum ter-cover oleh automated test.
