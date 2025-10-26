@@ -318,13 +318,3 @@
 - Duration: 0.34s  
 
 ---
-
-## 🧪 Manual Testing  
-
-Selain PHPUnit, dilakukan juga manual testing.  
-
-### Temuan Manual
-- ❌ Inkonsistensi antara database dengan validasi pada controller. "icon" nullable atau tidak? pada database notnull tapi pada validasi controller tertulis nullable.
-
-### Catatan
-- 
