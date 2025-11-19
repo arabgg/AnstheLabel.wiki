@@ -13,18 +13,18 @@
 * ✓ user bisa logout
 
 **PASS  Tests\Feature\BahanTest**
-✓ create bahan sukses
-✓ create bahan gagal ketika nama kosong
-✓ index bahan menampilkan data
-✓ show bahan menampilkan detail
-✓ update bahan sukses
-✓ update bahan gagal ketika nama kosong
-✓ delete bahan sukses
-✓ create bahan gagal ketika nama duplikasi
-✓ create bahan gagal ketika nama karakter khusus
-✓ create bahan gagal ketika deskripsi kosong
-✓ create bahan gagal ketika deskripsi terlalu panjang
-✓ create bahan gagal ketika nama hanya angka
+> ✓ create bahan sukses
+> ✓ create bahan gagal ketika nama kosong
+> ✓ index bahan menampilkan data
+> ✓ show bahan menampilkan detail
+> ✓ update bahan sukses
+> ✓ update bahan gagal ketika nama kosong
+> ✓ delete bahan sukses
+> ✓ create bahan gagal ketika nama duplikasi
+> ✓ create bahan gagal ketika nama karakter khusus
+> ✓ create bahan gagal ketika deskripsi kosong
+> ✓ create bahan gagal ketika deskripsi terlalu panjang
+> ✓ create bahan gagal ketika nama hanya angka
 
 **PASS  Tests\Feature\BannerTest**
 ✓ admin bisa melihat daftar banner
