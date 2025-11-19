@@ -199,21 +199,6 @@ Customer (Landing Page, Checkout) | ❌ Fail
 <hr>
 <h2>📌 Kesimpulan</h2>
 <p>Sebagian besar kegagalan terjadi akibat aturan validasi yang belum lengkap atau tidak sesuai harapan test. Dengan menambahkan FormRequest dan mengikuti aturan test, mayoritas error dapat terselesaikan dengan cepat.</p>
-<hr>
-<p>Jika butuh, bisa ditambahkan bagian berikut nanti:</p>
-<ul>
-<li>
-<p>Checklists untuk dev</p>
-</li>
-<li>
-<p>Daftar FormRequest final</p>
-</li>
-<li>
-<p>Flowchart validasi</p>
-</li>
-<li>
-<p>Matriks dependency per modul</p>
-</li>
-</ul></body></html><!--EndFragment-->
+<ul></ul></body></html><!--EndFragment-->
 </body>
 </html>
