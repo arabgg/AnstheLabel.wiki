@@ -1,16 +1,16 @@
 **PASS  Tests\Feature\AuthTest**
-✓ user bisa melihat halaman login
-✓ super admin bisa login dan redirect ke admin dashboard
-✓ admin bisa login dan redirect ke produk
-✓ login gagal dengan username salah
-✓ login gagal dengan password salah
-✓ login gagal tanpa recaptcha
-✓ user bisa melihat form change password
-✓ user bisa change password sukses
-✓ change password gagal dengan current password salah
-✓ change password gagal dengan new password kurang dari 6 karakter
-✓ change password gagal dengan confirmation tidak sama
-✓ user bisa logout
+* ✓ user bisa melihat halaman login
+* ✓ super admin bisa login dan redirect ke admin dashboard
+* ✓ admin bisa login dan redirect ke produk
+* ✓ login gagal dengan username salah
+* ✓ login gagal dengan password salah
+* ✓ login gagal tanpa recaptcha
+* ✓ user bisa melihat form change password
+* ✓ user bisa change password sukses
+* ✓ change password gagal dengan current password salah
+* ✓ change password gagal dengan new password kurang dari 6 karakter
+* ✓ change password gagal dengan confirmation tidak sama
+* ✓ user bisa logout
 
 **PASS  Tests\Feature\BahanTest**
 ✓ create bahan sukses
