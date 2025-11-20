@@ -1,6 +1,6 @@
 # 🧪 Rekap Hasil Testing
 
-Dokumentasi ini merangkum seluruh hasil testing untuk modul **Produk**, **Kategori**, dan **Ukuran**.
+Dokumentasi ini merangkum seluruh hasil testing untuk setiap modul.
 Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->get('errors')`, namun validasi di controller tidak berjalan sehingga **session tidak memiliki key `errors`**, menyebabkan test gagal.
 
 ---
