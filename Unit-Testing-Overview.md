@@ -1,204 +1,252 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>🧪 QA Test Report — Overview &amp; Analysis</h1>
-<p>Dokumentasi ini merangkum hasil uji fitur aplikasi, status pass/fail per modul, serta analisis penyebab kegagalan (root cause) yang ditemukan selama pengujian. Tujuannya agar tim development dapat memahami masalah dengan cepat dan melakukan perbaikan secara efektif.</p>
-<hr>
-<h2>📊 <strong>Status Pengujian Per Modul</strong></h2>
+# 🧪 Rekapitulasi Hasil Pengujian (Test Report)
 
-Modul / Menu | Status
--- | --
-Auth | ✅ Pass
-Produk | ❌ Fail
-Kategori | ❌ Fail
-Ukuran | ❌ Fail
-Warna | ✅ Pass
-Bahan | ✅ Pass
-Metode Pembayaran | ✅ Pass
-Pesanan | ❌ Fail
-Banner | ❌ Fail
-Voucher | ❌ Fail
-Ekspedisi | ❌ Fail
-Faq | ❌ Fail
-Customer (Landing Page, Checkout) | ❌ Fail
+## 📌 Ringkasan Status Modul
 
+| Modul / Menu                      | Status     | Catatan           |
+|----------------------------------|:----------:|-------------------|
+| Auth                             | ✅ Pass    | –                 |
+| Produk                           | ⚠️ Fail    | Sudah di-test     |
+| Kategori                         | ⚠️ Fail    | Sudah di-test     |
+| Ukuran                           | ❌ Fail    | Belum di-test     |
+| Warna                            | ✅ Pass    | –                 |
+| Bahan                            | ✅ Pass    | –                 |
+| Metode Pembayaran                | ✅ Pass    | –                 |
+| Pesanan                          | ❌ Fail    | Belum di-test     |
+| Banner                           | ✅ Pass    | -                 |
+| Voucher                          | ❌ Fail    | Belum di-test     |
+| Ekspedisi                        | ❌ Fail    | Belum di-test     |
+| Faq                              | ❌ Fail    | Belum di-test     |
+| Customer (Landing, Checkout)     | ❌ Fail    | Belum di-test     |
 
-<hr>
-<h2>🟥 <strong>Modul Dengan Kegagalan (Fail) — Ringkasan Root Cause</strong></h2>
-<h3><strong>1. Produk (❌ Fail)</strong></h3>
-<p>Masalah utama: <em>Validasi tidak sesuai dengan yang diharapkan oleh test.</em></p>
-<p><strong>Temuan:</strong></p>
-<ul>
-<li>
-<p>Harga = 0 tidak dianggap error → rule <code inline="">min:1</code> tidak ada.</p>
-</li>
-<li>
-<p>Stok negatif tetap lolos → rule <code inline="">min:0</code> tidak ada.</p>
-</li>
-<li>
-<p>Diskon &gt; 100 tidak gagal → rule <code inline="">max:100</code> tidak ada.</p>
-</li>
-<li>
-<p>Nama produk duplikat tetap disimpan → rule <code inline="">unique</code> tidak diterapkan.</p>
-</li>
-<li>
-<p>Nama produk dengan karakter khusus lolos → tidak ada rule <code inline="">regex</code>.</p>
-</li>
-<li>
-<p>Deskripsi panjang tetap lolos → tidak ada rule <code inline="">max:</code>.</p>
-</li>
-</ul>
-<blockquote>
-<p><strong>Kesimpulan:</strong> Controller belum memiliki aturan validasi lengkap yang dibutuhkan oleh test.</p>
-</blockquote>
-<hr>
-<h3><strong>2. Kategori (❌ Fail)</strong></h3>
-<p><strong>Masalah umum:</strong></p>
-<ul>
-<li>
-<p>Tidak ada validasi duplikasi</p>
-</li>
-<li>
-<p>Tidak ada validasi regex</p>
-</li>
-<li>
-<p>Tidak ada validasi angka saja</p>
-</li>
-<li>
-<p>Tidak ada validasi max length</p>
-</li>
-</ul>
-<hr>
-<h3><strong>3. Ukuran (❌ Fail)</strong></h3>
-<p><strong>Masalah umum:</strong></p>
-<ul>
-<li>
-<p>Aturan duplikasi belum diterapkan</p>
-</li>
-<li>
-<p>Regex dan validasi karakter khusus tidak ada</p>
-</li>
-<li>
-<p>Validasi deskripsi belum lengkap</p>
-</li>
-<li>
-<p>Validasi numeric-only belum diterapkan</p>
-</li>
-</ul>
-<hr>
-<h3><strong>4. Voucher (❌ Fail)</strong></h3>
-<p><strong>Masalah umum:</strong></p>
-<ul>
-<li>
-<p>Validasi nilai diskon nol tidak sesuai</p>
-</li>
-<li>
-<p>Validasi tanggal mulai/berakhir tidak lengkap</p>
-</li>
-<li>
-<p>Validasi min transaksi belum diterapkan dengan benar</p>
-</li>
-</ul>
-<hr>
-<h3><strong>5. Faq (❌ Fail)</strong></h3>
-<p><strong>Masalah umum:</strong></p>
-<ul>
-<li>
-<p>Validasi duplikasi tidak diterapkan</p>
-</li>
-<li>
-<p>Validasi regex tidak ada</p>
-</li>
-<li>
-<p>Validasi panjang jawaban belum lengkap</p>
-</li>
-</ul>
-<hr>
-<h3><strong>6. Ekspedisi (❌ Fail)</strong></h3>
-<p><strong>Masalah umum:</strong></p>
-<ul>
-<li>
-<p>Validasi nama duplikasi tidak ada</p>
-</li>
-<li>
-<p>Regex karakter khusus tidak ada</p>
-</li>
-</ul>
-<hr>
-<h3><strong>7. Pesanan (❌ Fail)</strong></h3>
-<p><strong>Masalah umum:</strong></p>
-<ul>
-<li>
-<p>Logika update status transaksi belum memenuhi semua skenario test</p>
-</li>
-<li>
-<p>Validasi filter tanggal export belum lengkap</p>
-</li>
-</ul>
-<hr>
-<h3><strong>8. Customer (❌ Fail)</strong></h3>
-<p><strong>Masalah umum:</strong></p>
-<ul>
-<li>
-<p>Route/page tampilan belum tersedia atau belum sesuai ekspektasi test</p>
-</li>
-<li>
-<p>Beberapa response view/layout tidak ditemukan pada test</p>
-</li>
-</ul>
-<hr>
-<h2>🟩 Modul yang Berhasil (Pass)</h2>
-<p>Modul-modul berikut <em>telah sesuai dengan skenario test</em>, termasuk validasi, response, dan flow:</p>
-<ul>
-<li>
-<p>Auth</p>
-</li>
-<li>
-<p>Bahan</p>
-</li>
-<li>
-<p>Warna</p>
-</li>
-<li>
-<p>Metode Pembayaran</p>
-</li>
-<li>
-<p>Banner (hampir semua)</p>
-</li>
-</ul>
-<p>Modul ini bisa dijadikan <em>referensi standar coding &amp; validasi</em> untuk modul lain.</p>
-<hr>
-<h2>🔧 Rekomendasi Perbaikan</h2>
-<h3><strong>1. Gunakan FormRequest untuk setiap modul</strong></h3>
-<p>Agar validasi rapi, reusable, dan sesuai test.</p>
-<h3><strong>2. Samakan aturan validasi dengan yang ada di test</strong></h3>
-<p>Misalnya untuk Produk:</p>
-<ul>
-<li>
-<p><code inline="">min:1</code></p>
-</li>
-<li>
-<p><code inline="">min:0</code></p>
-</li>
-<li>
-<p><code inline="">max:100</code></p>
-</li>
-<li>
-<p><code inline="">unique</code></p>
-</li>
-<li>
-<p><code inline="">regex:/^[a-zA-Z0-9\s]+$/</code></p>
-</li>
-<li>
-<p><code inline="">max:1000</code></p>
-</li>
-</ul>
-<h3><strong>3. Tambahkan unit test baru saat fix dibuat</strong></h3>
-<p>Agar perubahan terverifikasi.</p>
-<h3><strong>4. Konsolidasikan struktur controller</strong></h3>
-<p>Pastikan semua modul memiliki struktur yang konsisten.</p>
-<hr>
-<h2>📌 Kesimpulan</h2>
-<p>Sebagian besar kegagalan terjadi akibat aturan validasi yang belum lengkap atau tidak sesuai harapan test. Dengan menambahkan FormRequest dan mengikuti aturan test, mayoritas error dapat terselesaikan dengan cepat.</p>
-<ul></ul></body></html><!--EndFragment-->
-</body>
-</html>
+---
+
+# ✅ PASSING TESTS
+
+## AuthTest
+<details>
+<summary><strong>Lihat detail</strong></summary>
+
+- ✓ user bisa melihat halaman login
+- ✓ super admin bisa login dan redirect ke admin dashboard
+- ✓ admin bisa login dan redirect ke produk
+- ✓ login gagal dengan username salah
+- ✓ login gagal dengan password salah
+- ✓ login gagal tanpa recaptcha
+- ✓ user bisa melihat form change password
+- ✓ user bisa change password sukses
+- ✓ change password gagal dengan current password salah
+- ✓ change password gagal dengan new password kurang dari 6 karakter
+- ✓ change password gagal dengan confirmation tidak sama
+- ✓ user bisa logout
+
+</details>
+
+---
+
+## WarnaTest
+<details>
+<summary><strong>Lihat detail</strong></summary>
+
+- ✓ create warna sukses
+- ✓ create warna gagal ketika kode hex kosong
+- ✓ create warna gagal ketika nama warna kosong
+- ✓ create warna gagal ketika kode hex terlalu panjang
+- ✓ index warna menampilkan data
+- ✓ show warna menampilkan detail dengan ajax
+- ✓ show warna redirect ke index ketika non ajax
+- ✓ update warna sukses
+- ✓ update warna gagal ketika kode hex kosong
+- ✓ delete warna sukses
+- ✓ delete warna gagal ketika warna tidak ada
+- ✓ create warna gagal ketika kode hex duplikasi
+- ✓ create warna gagal ketika kode hex format salah
+- ✓ create warna gagal ketika kode hex tanpa hash
+- ✓ create warna gagal ketika kode hex karakter invalid
+- ✓ create warna gagal ketika nama warna duplikasi
+- ✓ create warna gagal ketika nama warna karakter khusus
+
+</details>
+
+---
+
+## BahanTest
+<details>
+<summary><strong>Lihat detail</strong></summary>
+
+- ✓ create bahan sukses
+- ✓ create bahan gagal ketika nama kosong
+- ✓ index bahan menampilkan data
+- ✓ show bahan menampilkan detail
+- ✓ update bahan sukses
+- ✓ update bahan gagal ketika nama kosong
+- ✓ delete bahan sukses
+- ✓ create bahan gagal ketika nama duplikasi
+- ✓ create bahan gagal ketika nama karakter khusus
+- ✓ create bahan gagal ketika deskripsi kosong
+- ✓ create bahan gagal ketika deskripsi terlalu panjang
+- ✓ create bahan gagal ketika nama hanya angka
+
+</details>
+
+---
+
+## BannerTest
+<details>
+<summary><strong>Lihat detail</strong></summary>
+
+- ✓ admin bisa melihat daftar banner
+- ✓ admin bisa melihat detail banner
+- ✓ admin bisa melihat form edit banner
+- ✓ admin bisa update banner dengan file valid
+- ✓ admin tidak bisa update banner dengan file tidak valid
+- ✓ admin tidak bisa update banner tanpa file
+- ✓ admin bisa melihat form create banner
+- ✓ admin bisa menambah banner dengan file valid
+- ✓ admin tidak bisa menambah banner dengan file tidak valid
+- ✓ admin tidak bisa menambah banner tanpa file
+- ✓ admin tidak bisa menambah banner dengan file terlalu besar
+- ✓ admin tidak bisa menambah banner dengan file bukan gambar
+- ✓ admin tidak bisa menambah banner dengan file resolusi rendah
+- ✓ admin tidak bisa melihat banner tanpa login
+- ✓ admin tidak bisa menambah banner tanpa login
+
+</details>
+
+---
+
+## MetodePembayaranTest
+<details>
+<summary><strong>Lihat detail</strong></summary>
+
+- ✓ admin bisa melihat daftar metode pembayaran
+- ✓ admin bisa menambah metode pembayaran
+- ✓ admin tidak bisa menambah metode pembayaran dengan data tidak valid
+- ✓ admin bisa melihat detail metode pembayaran dengan ajax
+- ✓ admin tidak bisa melihat metode pembayaran yang tidak ada
+- ✓ admin bisa update metode pembayaran
+- ✓ admin tidak bisa update metode pembayaran dengan data tidak valid
+- ✓ admin bisa menghapus metode pembayaran
+- ✓ admin tidak bisa menghapus metode pembayaran yang tidak ada
+- ✓ admin tidak bisa menambah metode pembayaran dengan kode bayar duplikasi
+- ✓ admin tidak bisa menambah metode pembayaran dengan kode bayar karakter khusus
+- ✓ admin tidak bisa menambah metode pembayaran dengan nama pembayaran terlalu panjang
+- ✓ admin tidak bisa menambah metode pembayaran dengan atas nama terlalu panjang
+- ✓ admin tidak bisa menambah metode pembayaran dengan status invalid
+- ✓ admin tidak bisa menambah metode pembayaran dengan icon bukan gambar
+- ✓ admin tidak bisa menambah metode pembayaran dengan icon terlalu besar
+
+</details>
+
+---
+
+# ❌ FAILING TESTS
+
+## CustomerTest — ❌ Fail
+<details>
+<summary><strong>Lihat detail error</strong></summary>
+
+- ⨯ customer bisa melihat homepage
+- ⨯ customer bisa melihat collection
+- ⨯ customer bisa melihat about
+- ⨯ customer bisa melihat detail produk
+- ⨯ customer bisa melihat invoice
+- ✓ customer bisa cek invoice dengan kode valid
+- ⨯ customer bisa melihat detail transaksi
+- ✓ customer bisa menambah produk ke cart
+- ⨯ customer bisa melihat cart
+- ✓ customer bisa update cart
+- ✓ customer bisa remove cart
+- ✓ customer bisa melihat form checkout (kosong & valid)
+- ⨯ customer bisa simpan checkout (kosong & valid)
+- ✓ validasi error qty, produk tidak ada, invoice tidak ada, dll.
+- ⨯ customer tidak bisa simpan checkout dengan telepon invalid
+
+</details>
+
+---
+
+## EkspedisiTest — ❌ Fail
+<details>
+<summary><strong>Lihat detail error</strong></summary>
+
+- ⨯ create ekspedisi sukses
+- ⨯ create ekspedisi gagal ketika nama duplikasi
+- ⨯ create ekspedisi gagal ketika nama karakter khusus
+
+</details>
+
+---
+
+## FaqTest — ❌ Fail
+<details>
+<summary><strong>Lihat detail error</strong></summary>
+
+- ⨯ pertanyaan duplikasi
+- ⨯ pertanyaan karakter khusus
+- ⨯ jawaban terlalu panjang
+
+</details>
+
+---
+
+## KategoriTest — ❌ Fail
+<details>
+<summary><strong>Lihat detail error</strong></summary>
+
+- ⨯ nama duplikasi
+- ⨯ nama karakter khusus
+- ⨯ nama hanya angka
+
+</details>
+
+---
+
+## PesananTest — ❌ Fail
+<details>
+<summary><strong>Lihat detail error</strong></summary>
+
+- ⨯ update status transaksi selesai
+- ⨯ export excel dengan start date invalid
+- ⨯ export excel dengan end date invalid
+- ⨯ export excel ketika start > end
+- ⨯ export excel tanggal masa depan
+
+</details>
+
+---
+
+## ProdukTest — ❌ Fail
+<details>
+<summary><strong>Lihat detail error</strong></summary>
+
+- ⨯ harga nol
+- ⨯ stok negatif
+- ⨯ diskon lebih dari 100
+- ⨯ nama duplikasi
+- ⨯ nama karakter khusus
+- ⨯ deskripsi terlalu panjang
+
+</details>
+
+---
+
+## UkuranTest — ❌ Fail
+<details>
+<summary><strong>Lihat detail error</strong></summary>
+
+- ⨯ nama duplikasi
+- ⨯ nama karakter khusus
+- ⨯ deskripsi terlalu panjang
+- ⨯ nama hanya angka
+
+</details>
+
+---
+
+# 📌 Catatan Tambahan
+
+- Modul dengan **⚠️ Fail (Sudah di Test)** → fungsional utama berjalan tetapi ada edge-case yang gagal.
+- Modul dengan **❌ Fail (Belum di Test)** → masih membutuhkan full test coverage.
+- Daftar ini bisa menjadi dasar sprint perbaikan & regression test.
+
+---
