@@ -5,13 +5,13 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
 
 ---
 
-# # 📦 Modul Produk
+## 📦 Modul Produk
 
 ---
 
-## ### 1. create_produk_gagal_ketika_harga_nol()
+### 1. create_produk_gagal_ketika_harga_nol()
 
-### ✔️ Ekspektasi
+#### ✔️ Ekspektasi
 
 * `harga = 0` → harus gagal validasi
 * Rule seharusnya:
