@@ -22,7 +22,7 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
 * Redirect 302
 * Session harus berisi error `harga`
 
-### ❌ Kenyataan
+#### ❌ Kenyataan
 
 * `harga = 0` dianggap valid
 * Tidak ada error validasi
@@ -32,9 +32,9 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
 
 ---
 
-## ### 2. create_produk_gagal_ketika_stok_negatif()
+### 2. create_produk_gagal_ketika_stok_negatif()
 
-### ✔️ Ekspektasi
+#### ✔️ Ekspektasi
 
 * `stok_produk = -5` → harus gagal
 * Rule:
@@ -45,7 +45,7 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
 * Redirect 302
 * Error harus muncul di session
 
-### ❌ Kenyataan
+#### ❌ Kenyataan
 
 * Nilai negatif diterima
 * Tidak ada error validasi
@@ -54,9 +54,9 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
 
 ---
 
-## ### 3. create_produk_gagal_ketika_diskon_lebih_dari_100()
+### 3. create_produk_gagal_ketika_diskon_lebih_dari_100()
 
-### ✔️ Ekspektasi
+#### ✔️ Ekspektasi
 
 * Input: `diskon = 150`
 * Rule:
@@ -67,7 +67,7 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
 * Redirect 302
 * Harus ada session error `diskon`
 
-### ❌ Kenyataan
+#### ❌ Kenyataan
 
 * Diskon 150 dianggap valid
 * Tidak ada error validasi
@@ -76,9 +76,9 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
 
 ---
 
-## ### 4. create_produk_gagal_ketika_nama_produk_duplikasi()
+### 4. create_produk_gagal_ketika_nama_produk_duplikasi()
 
-### ✔️ Ekspektasi
+#### ✔️ Ekspektasi
 
 * `nama_produk` duplikat → harus gagal
 * Rule seharusnya:
@@ -89,7 +89,7 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
 * Redirect 302
 * Session harus berisi error
 
-### ❌ Kenyataan
+#### ❌ Kenyataan
 
 * Tidak ada validasi unique
 * Duplikasi diterima
@@ -98,9 +98,9 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
 
 ---
 
-## ### 5. create_produk_gagal_ketika_nama_produk_karakter_khusus()
+### 5. create_produk_gagal_ketika_nama_produk_karakter_khusus()
 
-### ✔️ Ekspektasi
+#### ✔️ Ekspektasi
 
 * Input: `Hijab@#$%^&*()`
 * Rule:
@@ -110,7 +110,7 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
   ```
 * Harus gagal
 
-### ❌ Kenyataan
+#### ❌ Kenyataan
 
 * Tidak ada regex
 * Karakter special diterima
@@ -119,9 +119,9 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
 
 ---
 
-## ### 6. create_produk_gagal_ketika_deskripsi_terlalu_panjang()
+### 6. create_produk_gagal_ketika_deskripsi_terlalu_panjang()
 
-### ✔️ Ekspektasi
+#### ✔️ Ekspektasi
 
 * Deskripsi panjang → invalid
 * Rule:
@@ -130,7 +130,7 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
   'deskripsi' => 'required|string|max:1000'
   ```
 
-### ❌ Kenyataan
+#### ❌ Kenyataan
 
 * Tidak ada rule max
 * Deskripsi sangat panjang dianggap valid
@@ -139,13 +139,13 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
 
 ---
 
-# # 🗂️ Modul Kategori
+## 🗂️ Modul Kategori
 
 ---
 
-## ### 1. create_kategori_gagal_ketika_nama_duplikasi()
+### 1. create_kategori_gagal_ketika_nama_duplikasi()
 
-### ✔️ Ekspektasi
+#### ✔️ Ekspektasi
 
 * `nama_kategori` duplikat → invalid
 * Rule:
@@ -154,7 +154,7 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
   'nama_kategori' => 'required|string|max:255|unique:m_kategori,nama_kategori'
   ```
 
-### ❌ Kenyataan
+#### ❌ Kenyataan
 
 * Tidak ada rule unique
 * Duplikasi dianggap valid
@@ -163,9 +163,9 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
 
 ---
 
-## ### 2. create_kategori_gagal_ketika_nama_karakter_khusus()
+### 2. create_kategori_gagal_ketika_nama_karakter_khusus()
 
-### ✔️ Ekspektasi
+#### ✔️ Ekspektasi
 
 * Input seperti `"Hijab@#$%"` harus gagal
 * Rule seharusnya:
@@ -174,7 +174,7 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
   'regex:/^[A-Za-z0-9\s\-.,()]+$/
   ```
 
-### ❌ Kenyataan
+#### ❌ Kenyataan
 
 * Validasi tidak membatasi simbol
 * Karakter khusus diterima
@@ -183,9 +183,9 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
 
 ---
 
-## ### 3. create_kategori_gagal_ketika_nama_angka_saja()
+### 3. create_kategori_gagal_ketika_nama_angka_saja()
 
-### ✔️ Ekspektasi
+#### ✔️ Ekspektasi
 
 * `"123456"` harus gagal
 * Rule harus mewajibkan huruf:
@@ -194,7 +194,7 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
   'regex:/[A-Za-z]/'
   ```
 
-### ❌ Kenyataan
+#### ❌ Kenyataan
 
 * Rule `string` mengizinkan angka
 * Input numerik murni dianggap valid
@@ -203,13 +203,13 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
 
 ---
 
-# # 📏 Modul Ukuran
+## 📏 Modul Ukuran
 
 ---
 
-## ### 1. create_ukuran_gagal_ketika_nama_duplikasi()
+### 1. create_ukuran_gagal_ketika_nama_duplikasi()
 
-### ✔️ Ekspektasi
+#### ✔️ Ekspektasi
 
 * `nama_ukuran` duplikat → gagal
 * Rule:
@@ -218,7 +218,7 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
   'nama_ukuran' => 'required|string|max:50|unique:m_ukuran,nama_ukuran'
   ```
 
-### ❌ Kenyataan
+#### ❌ Kenyataan
 
 * Tidak ada rule unique
 * Duplikasi diterima
@@ -227,9 +227,9 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
 
 ---
 
-## ### 2. create_ukuran_gagal_ketika_nama_karakter_khusus()
+### 2. create_ukuran_gagal_ketika_nama_karakter_khusus()
 
-### ✔️ Ekspektasi
+#### ✔️ Ekspektasi
 
 * Input `XL@#$%^` harus ditolak
 * Rule:
@@ -238,7 +238,7 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
   'regex:/^[A-Za-z0-9\s\-]+$/'
   ```
 
-### ❌ Kenyataan
+#### ❌ Kenyataan
 
 * Tidak ada regex
 * Karakter khusus diterima
@@ -247,9 +247,9 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
 
 ---
 
-## ### 3. create_ukuran_gagal_ketika_deskripsi_terlalu_panjang()
+### 3. create_ukuran_gagal_ketika_deskripsi_terlalu_panjang()
 
-### ✔️ Ekspektasi
+#### ✔️ Ekspektasi
 
 * Deskripsi panjang → invalid
 * Rule:
@@ -258,7 +258,7 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
   'deskripsi' => 'nullable|string|max:255'
   ```
 
-### ❌ Kenyataan
+#### ❌ Kenyataan
 
 * Tidak ada rule max
 * Deskripsi sangat panjang diterima
@@ -267,9 +267,9 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
 
 ---
 
-## ### 4. create_ukuran_gagal_ketika_nama_hanya_angka()
+### 4. create_ukuran_gagal_ketika_nama_hanya_angka()
 
-### ✔️ Ekspektasi
+#### ✔️ Ekspektasi
 
 * `"123"` harus invalid
 * Rule wajib huruf:
@@ -278,7 +278,7 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
   'regex:/[A-Za-z]/'
   ```
 
-### ❌ Kenyataan
+#### ❌ Kenyataan
 
 * Rule string masih menerima angka
 * Input numerik diterima
@@ -287,7 +287,7 @@ Setiap test berikut **mengharapkan validasi gagal** dan munculnya `session()->ge
 
 ---
 
-# # 🎯 Ringkasan Perbaikan Utama
+## 🎯 Ringkasan Perbaikan Utama
 
 | Modul    | Kasus             | Penyebab Utama       | Solusi Validasi                                  |            |         |           |
 | -------- | ----------------- | -------------------- | ------------------------------------------------ | ---------- | ------- | --------- |
