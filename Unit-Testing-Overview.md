@@ -11,7 +11,7 @@
 | Warna                            | ✅ Pass    | –                 |
 | Bahan                            | ✅ Pass    | –                 |
 | Metode Pembayaran                | ✅ Pass    | –                 |
-| Pesanan                          | ❌ Fail    | Belum di-test     |
+| Pesanan                          | ⚠️ Fail    | Sudah di-test     |
 | Banner                           | ✅ Pass    | -                 |
 | Voucher                          | ❌ Fail    | Belum di-test     |
 | Ekspedisi                        | ❌ Fail    | Belum di-test     |
