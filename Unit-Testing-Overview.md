@@ -7,7 +7,7 @@
 | Auth                             | ✅ Pass    | –                 |
 | Produk                           | ⚠️ Fail    | Sudah di-test     |
 | Kategori                         | ⚠️ Fail    | Sudah di-test     |
-| Ukuran                           | ❌ Fail    | Belum di-test     |
+| Ukuran                           | ⚠️ Fail    | Sudah di-test     |
 | Warna                            | ✅ Pass    | –                 |
 | Bahan                            | ✅ Pass    | –                 |
 | Metode Pembayaran                | ✅ Pass    | –                 |
