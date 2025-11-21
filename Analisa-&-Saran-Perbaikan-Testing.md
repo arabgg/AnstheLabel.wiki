@@ -1,6 +1,6 @@
 # 📘 QA Report – Rekap Hasil Test & Rekomendasi Perbaikan
 
-Dokumen ini merupakan hasil analisa dari seluruh kegagalan unit/feature test yang ditemukan pada sistem, disusun agar mudah dipahami oleh tim developer serta siap ditempel ke GitHub Wiki.
+Dokumen ini merupakan hasil analisa dari seluruh kegagalan unit/feature test yang ditemukan pada sistem.
 
 ---
 
@@ -315,5 +315,3 @@ Sebagian besar kegagalan test disebabkan oleh:
 Dengan implementasi solusi di atas, seluruh test diharapkan berubah menjadi ✅ PASS.
 
 ---
-
-> 📌 Dokumen ini siap dipaste langsung ke GitHub Wiki dalam format Markdown (.md).
