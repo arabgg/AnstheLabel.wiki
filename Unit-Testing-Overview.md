@@ -19,6 +19,8 @@ Banner | ✅ Pass
 Voucher | ⚠️ Fail
 Ekspedisi | ⚠️ Fail
 FAQ | ⚠️ Fail
+Admin | ✅ Pass
+Stok | ✅ Pass
 Customer (Landing & Checkout) | ⚠️ Fail
 
 
@@ -238,12 +240,27 @@ Customer (Landing & Checkout) | ⚠️ Fail
 <li>
 <p>input telepon invalid</p>
 </li>
+<li>
+<p>menggunakan voucher pada checkout</p>
+</li>
+<li>
+<p>tidak bisa menggunakan voucher invalid</p>
+</li>
+<li>
+<p>checkout dengan produk habis stok</p>
+</li>
 </ul>
 <hr>
 <h2>✅ Modul yang Sudah Stabil</h2>
 <ul>
 <li>
 <p>Banner → Semua test PASS, tidak ditemukan error ✅</p>
+</li>
+<li>
+<p>Admin → Semua test PASS, kontrol akses dan dashboard berjalan baik ✅</p>
+</li>
+<li>
+<p>Stok → Semua test PASS, filter &amp; hak akses valid ✅</p>
 </li>
 </ul>
 <hr>
@@ -263,6 +280,8 @@ Customer (Landing & Checkout) | ⚠️ Fail
 </li>
 </ol>
 <hr>
-<blockquote></blockquote></body></html><!--EndFragment-->
+<blockquote>
+<p>📌 Dokumen ini siap digunakan di GitHub Wiki. Jika ingin ditambahkan kolom <em>severity</em>, <em>root cause</em>, atau <em>link ke issue</em>, silakan beri tahu.</p>
+</blockquote></body></html><!--EndFragment-->
 </body>
 </html>
