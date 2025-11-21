@@ -203,8 +203,6 @@ Ekspedisi | No unique + regex | ✅ Fixable
 FAQ | Validasi lemah | ✅ Fixable
 
 
-<hr>
-<p>📎 <strong>Catatan:</strong><br>
-Dokumen ini siap langsung digunakan untuk GitHub Wiki (.md). Anda dapat menyalin seluruh isi ke halaman wiki repository untuk dokumentasi QA internal.</p></body></html><!--EndFragment-->
+</body></html><!--EndFragment-->
 </body>
 </html>
