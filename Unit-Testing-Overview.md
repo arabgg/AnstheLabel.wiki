@@ -1,252 +1,270 @@
-# 🧪 Rekapitulasi Hasil Pengujian (Test Report)
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>🧪 Rekap Hasil Testing Aplikasi</h1>
+<p>Dokumen ini berisi rangkuman hasil pengujian fitur aplikasi yang telah dilakukan menggunakan automated testing (Feature Test). Tujuan utama dokumen ini adalah memberikan gambaran yang jelas kepada tim developer mengenai modul mana yang <strong>bermasalah (Fail)</strong> dan bagian mana yang sudah <strong>berjalan baik (Pass)</strong>.</p>
+<hr>
+<h2>📊 Ringkasan Status Modul</h2>
 
-## 📌 Ringkasan Status Modul
+Modul / Menu | Status
+-- | --
+Auth | ⚠️ Fail
+Produk | ⚠️ Fail
+Kategori | ⚠️ Fail
+Ukuran | ⚠️ Fail
+Warna | ⚠️ Fail
+Bahan | ⚠️ Fail
+Metode Pembayaran | ⚠️ Fail
+Pesanan | ⚠️ Fail
+Banner | ✅ Pass
+Voucher | ⚠️ Fail
+Ekspedisi | ⚠️ Fail
+FAQ | ⚠️ Fail
+Customer (Landing & Checkout) | ⚠️ Fail
 
-| Modul / Menu                      | Status     | Catatan           |
-|----------------------------------|:----------:|-------------------|
-| Auth                             | ✅ Pass    | –                 |
-| Produk                           | ⚠️ Fail    | Sudah di-test     |
-| Kategori                         | ⚠️ Fail    | Sudah di-test     |
-| Ukuran                           | ⚠️ Fail    | Sudah di-test     |
-| Warna                            | ✅ Pass    | –                 |
-| Bahan                            | ✅ Pass    | –                 |
-| Metode Pembayaran                | ✅ Pass    | –                 |
-| Pesanan                          | ⚠️ Fail    | Sudah di-test     |
-| Banner                           | ✅ Pass    | -                 |
-| Voucher                          | ❌ Fail    | Belum di-test     |
-| Ekspedisi                        | ❌ Fail    | Belum di-test     |
-| Faq                              | ❌ Fail    | Belum di-test     |
-| Customer (Landing, Checkout)     | ❌ Fail    | Belum di-test     |
 
----
-
-# ✅ PASSING TESTS
-
-## AuthTest
-<details>
-<summary><strong>Lihat detail</strong></summary>
-
-- ✓ user bisa melihat halaman login
-- ✓ super admin bisa login dan redirect ke admin dashboard
-- ✓ admin bisa login dan redirect ke produk
-- ✓ login gagal dengan username salah
-- ✓ login gagal dengan password salah
-- ✓ login gagal tanpa recaptcha
-- ✓ user bisa melihat form change password
-- ✓ user bisa change password sukses
-- ✓ change password gagal dengan current password salah
-- ✓ change password gagal dengan new password kurang dari 6 karakter
-- ✓ change password gagal dengan confirmation tidak sama
-- ✓ user bisa logout
-
-</details>
-
----
-
-## WarnaTest
-<details>
-<summary><strong>Lihat detail</strong></summary>
-
-- ✓ create warna sukses
-- ✓ create warna gagal ketika kode hex kosong
-- ✓ create warna gagal ketika nama warna kosong
-- ✓ create warna gagal ketika kode hex terlalu panjang
-- ✓ index warna menampilkan data
-- ✓ show warna menampilkan detail dengan ajax
-- ✓ show warna redirect ke index ketika non ajax
-- ✓ update warna sukses
-- ✓ update warna gagal ketika kode hex kosong
-- ✓ delete warna sukses
-- ✓ delete warna gagal ketika warna tidak ada
-- ✓ create warna gagal ketika kode hex duplikasi
-- ✓ create warna gagal ketika kode hex format salah
-- ✓ create warna gagal ketika kode hex tanpa hash
-- ✓ create warna gagal ketika kode hex karakter invalid
-- ✓ create warna gagal ketika nama warna duplikasi
-- ✓ create warna gagal ketika nama warna karakter khusus
-
-</details>
-
----
-
-## BahanTest
-<details>
-<summary><strong>Lihat detail</strong></summary>
-
-- ✓ create bahan sukses
-- ✓ create bahan gagal ketika nama kosong
-- ✓ index bahan menampilkan data
-- ✓ show bahan menampilkan detail
-- ✓ update bahan sukses
-- ✓ update bahan gagal ketika nama kosong
-- ✓ delete bahan sukses
-- ✓ create bahan gagal ketika nama duplikasi
-- ✓ create bahan gagal ketika nama karakter khusus
-- ✓ create bahan gagal ketika deskripsi kosong
-- ✓ create bahan gagal ketika deskripsi terlalu panjang
-- ✓ create bahan gagal ketika nama hanya angka
-
-</details>
-
----
-
-## BannerTest
-<details>
-<summary><strong>Lihat detail</strong></summary>
-
-- ✓ admin bisa melihat daftar banner
-- ✓ admin bisa melihat detail banner
-- ✓ admin bisa melihat form edit banner
-- ✓ admin bisa update banner dengan file valid
-- ✓ admin tidak bisa update banner dengan file tidak valid
-- ✓ admin tidak bisa update banner tanpa file
-- ✓ admin bisa melihat form create banner
-- ✓ admin bisa menambah banner dengan file valid
-- ✓ admin tidak bisa menambah banner dengan file tidak valid
-- ✓ admin tidak bisa menambah banner tanpa file
-- ✓ admin tidak bisa menambah banner dengan file terlalu besar
-- ✓ admin tidak bisa menambah banner dengan file bukan gambar
-- ✓ admin tidak bisa menambah banner dengan file resolusi rendah
-- ✓ admin tidak bisa melihat banner tanpa login
-- ✓ admin tidak bisa menambah banner tanpa login
-
-</details>
-
----
-
-## MetodePembayaranTest
-<details>
-<summary><strong>Lihat detail</strong></summary>
-
-- ✓ admin bisa melihat daftar metode pembayaran
-- ✓ admin bisa menambah metode pembayaran
-- ✓ admin tidak bisa menambah metode pembayaran dengan data tidak valid
-- ✓ admin bisa melihat detail metode pembayaran dengan ajax
-- ✓ admin tidak bisa melihat metode pembayaran yang tidak ada
-- ✓ admin bisa update metode pembayaran
-- ✓ admin tidak bisa update metode pembayaran dengan data tidak valid
-- ✓ admin bisa menghapus metode pembayaran
-- ✓ admin tidak bisa menghapus metode pembayaran yang tidak ada
-- ✓ admin tidak bisa menambah metode pembayaran dengan kode bayar duplikasi
-- ✓ admin tidak bisa menambah metode pembayaran dengan kode bayar karakter khusus
-- ✓ admin tidak bisa menambah metode pembayaran dengan nama pembayaran terlalu panjang
-- ✓ admin tidak bisa menambah metode pembayaran dengan atas nama terlalu panjang
-- ✓ admin tidak bisa menambah metode pembayaran dengan status invalid
-- ✓ admin tidak bisa menambah metode pembayaran dengan icon bukan gambar
-- ✓ admin tidak bisa menambah metode pembayaran dengan icon terlalu besar
-
-</details>
-
----
-
-# ❌ FAILING TESTS
-
-## CustomerTest — ❌ Fail
-<details>
-<summary><strong>Lihat detail error</strong></summary>
-
-- ⨯ customer bisa melihat homepage
-- ⨯ customer bisa melihat collection
-- ⨯ customer bisa melihat about
-- ⨯ customer bisa melihat detail produk
-- ⨯ customer bisa melihat invoice
-- ✓ customer bisa cek invoice dengan kode valid
-- ⨯ customer bisa melihat detail transaksi
-- ✓ customer bisa menambah produk ke cart
-- ⨯ customer bisa melihat cart
-- ✓ customer bisa update cart
-- ✓ customer bisa remove cart
-- ✓ customer bisa melihat form checkout (kosong & valid)
-- ⨯ customer bisa simpan checkout (kosong & valid)
-- ✓ validasi error qty, produk tidak ada, invoice tidak ada, dll.
-- ⨯ customer tidak bisa simpan checkout dengan telepon invalid
-
-</details>
-
----
-
-## EkspedisiTest — ❌ Fail
-<details>
-<summary><strong>Lihat detail error</strong></summary>
-
-- ⨯ create ekspedisi sukses
-- ⨯ create ekspedisi gagal ketika nama duplikasi
-- ⨯ create ekspedisi gagal ketika nama karakter khusus
-
-</details>
-
----
-
-## FaqTest — ❌ Fail
-<details>
-<summary><strong>Lihat detail error</strong></summary>
-
-- ⨯ pertanyaan duplikasi
-- ⨯ pertanyaan karakter khusus
-- ⨯ jawaban terlalu panjang
-
-</details>
-
----
-
-## KategoriTest — ❌ Fail
-<details>
-<summary><strong>Lihat detail error</strong></summary>
-
-- ⨯ nama duplikasi
-- ⨯ nama karakter khusus
-- ⨯ nama hanya angka
-
-</details>
-
----
-
-## PesananTest — ❌ Fail
-<details>
-<summary><strong>Lihat detail error</strong></summary>
-
-- ⨯ update status transaksi selesai
-- ⨯ export excel dengan start date invalid
-- ⨯ export excel dengan end date invalid
-- ⨯ export excel ketika start > end
-- ⨯ export excel tanggal masa depan
-
-</details>
-
----
-
-## ProdukTest — ❌ Fail
-<details>
-<summary><strong>Lihat detail error</strong></summary>
-
-- ⨯ harga nol
-- ⨯ stok negatif
-- ⨯ diskon lebih dari 100
-- ⨯ nama duplikasi
-- ⨯ nama karakter khusus
-- ⨯ deskripsi terlalu panjang
-
-</details>
-
----
-
-## UkuranTest — ❌ Fail
-<details>
-<summary><strong>Lihat detail error</strong></summary>
-
-- ⨯ nama duplikasi
-- ⨯ nama karakter khusus
-- ⨯ deskripsi terlalu panjang
-- ⨯ nama hanya angka
-
-</details>
-
----
-
-# 📌 Catatan Tambahan
-
-- Modul dengan **⚠️ Fail (Sudah di Test)** → fungsional utama berjalan tetapi ada edge-case yang gagal.
-- Modul dengan **❌ Fail (Belum di Test)** → masih membutuhkan full test coverage.
-- Daftar ini bisa menjadi dasar sprint perbaikan & regression test.
-
----
+<p>✅ = Semua test lulus<br>
+⚠️ = Terdapat test yang gagal</p>
+<hr>
+<h2>🔍 Detail Hasil Testing per Modul</h2>
+<blockquote>
+<p>Klik pada setiap modul untuk melihat detail test yang gagal.</p>
+</blockquote>
+<hr>
+<h3>🔐 Auth</h3>
+<ul>
+<li>
+<p>super admin bisa login dan redirect ke admin dashboard</p>
+</li>
+<li>
+<p>admin bisa login dan redirect ke produk</p>
+</li>
+<li>
+<p>login gagal dengan username salah</p>
+</li>
+<li>
+<p>login gagal dengan password salah</p>
+</li>
+<li>
+<p>login gagal tanpa recaptcha</p>
+</li>
+<li>
+<p>user bisa logout</p>
+</li>
+</ul>
+<hr>
+<h3>📦 Produk</h3>
+<ul>
+<li>
+<p>create produk gagal ketika harga nol</p>
+</li>
+<li>
+<p>create produk gagal ketika stok negatif</p>
+</li>
+<li>
+<p>create produk gagal ketika diskon lebih dari 100</p>
+</li>
+<li>
+<p>create produk gagal ketika nama produk duplikasi</p>
+</li>
+<li>
+<p>create produk gagal ketika nama produk karakter khusus</p>
+</li>
+<li>
+<p>create produk gagal ketika deskripsi terlalu panjang</p>
+</li>
+</ul>
+<hr>
+<h3>🗂️ Kategori</h3>
+<ul>
+<li>
+<p>create kategori gagal ketika nama duplikasi</p>
+</li>
+<li>
+<p>create kategori gagal ketika nama karakter khusus</p>
+</li>
+<li>
+<p>create kategori gagal ketika nama angka saja</p>
+</li>
+</ul>
+<hr>
+<h3>📏 Ukuran</h3>
+<ul>
+<li>
+<p>create ukuran gagal ketika nama duplikasi</p>
+</li>
+<li>
+<p>create ukuran gagal ketika nama karakter khusus</p>
+</li>
+<li>
+<p>create ukuran gagal ketika deskripsi terlalu panjang</p>
+</li>
+<li>
+<p>create ukuran gagal ketika nama hanya angka</p>
+</li>
+</ul>
+<hr>
+<h3>🎨 Warna</h3>
+<ul>
+<li>
+<p>kode hex duplikasi</p>
+</li>
+<li>
+<p>kode hex format salah</p>
+</li>
+<li>
+<p>kode hex tanpa hash</p>
+</li>
+<li>
+<p>kode hex karakter invalid</p>
+</li>
+<li>
+<p>nama warna duplikasi</p>
+</li>
+<li>
+<p>nama warna karakter khusus</p>
+</li>
+</ul>
+<hr>
+<h3>🧵 Bahan</h3>
+<ul>
+<li>
+<p>nama duplikasi</p>
+</li>
+<li>
+<p>nama karakter khusus</p>
+</li>
+<li>
+<p>deskripsi terlalu panjang</p>
+</li>
+<li>
+<p>nama hanya angka</p>
+</li>
+</ul>
+<hr>
+<h3>💳 Metode Pembayaran</h3>
+<ul>
+<li>
+<p>kode bayar duplikasi</p>
+</li>
+<li>
+<p>kode bayar karakter khusus</p>
+</li>
+</ul>
+<hr>
+<h3>📑 Pesanan</h3>
+<ul>
+<li>
+<p>update status transaksi selesai</p>
+</li>
+<li>
+<p>export excel dengan start date invalid</p>
+</li>
+<li>
+<p>export excel dengan end date invalid</p>
+</li>
+<li>
+<p>export excel dengan start date lebih besar dari end date</p>
+</li>
+<li>
+<p>export excel dengan tanggal masa depan</p>
+</li>
+</ul>
+<hr>
+<h3>🎟️ Voucher</h3>
+<ul>
+<li>
+<p>nilai diskon nol</p>
+</li>
+</ul>
+<hr>
+<h3>🚚 Ekspedisi</h3>
+<ul>
+<li>
+<p>create ekspedisi sukses</p>
+</li>
+<li>
+<p>nama duplikasi</p>
+</li>
+<li>
+<p>nama karakter khusus</p>
+</li>
+</ul>
+<hr>
+<h3>❓ FAQ</h3>
+<ul>
+<li>
+<p>pertanyaan duplikasi</p>
+</li>
+<li>
+<p>pertanyaan karakter khusus</p>
+</li>
+<li>
+<p>jawaban terlalu panjang</p>
+</li>
+</ul>
+<hr>
+<h3>🛒 Customer (Frontend &amp; Checkout)</h3>
+<ul>
+<li>
+<p>melihat homepage</p>
+</li>
+<li>
+<p>melihat collection</p>
+</li>
+<li>
+<p>melihat about</p>
+</li>
+<li>
+<p>melihat detail produk</p>
+</li>
+<li>
+<p>melihat invoice</p>
+</li>
+<li>
+<p>melihat detail transaksi</p>
+</li>
+<li>
+<p>melihat cart</p>
+</li>
+<li>
+<p>melihat form checkout dengan cart valid</p>
+</li>
+<li>
+<p>simpan checkout cart kosong</p>
+</li>
+<li>
+<p>simpan checkout cart valid</p>
+</li>
+<li>
+<p>input telepon invalid</p>
+</li>
+</ul>
+<hr>
+<h2>✅ Modul yang Sudah Stabil</h2>
+<ul>
+<li>
+<p>Banner → Semua test PASS, tidak ditemukan error ✅</p>
+</li>
+</ul>
+<hr>
+<h2>🎯 Rekomendasi Prioritas Perbaikan</h2>
+<ol>
+<li>
+<p>🔴 <strong>Customer &amp; Checkout</strong> – Berdampak langsung ke user experience</p>
+</li>
+<li>
+<p>🔴 <strong>Auth &amp; Produk</strong> – Berpengaruh pada akses dan data utama</p>
+</li>
+<li>
+<p>🟠 <strong>Pesanan &amp; Pembayaran</strong> – Risiko pada proses transaksi</p>
+</li>
+<li>
+<p>🟡 <strong>Master Data (Kategori, Ukuran, Warna, Bahan)</strong> – Validasi input belum ketat</p>
+</li>
+</ol>
+<hr>
+<blockquote>
+<p>📌 Dokumen ini siap digunakan di GitHub Wiki. Jika ingin ditambahkan kolom <em>severity</em>, <em>root cause</em>, atau <em>link ke issue</em>, silakan beri tahu.</p>
+</blockquote></body></html><!--EndFragment-->
+</body>
+</html>
