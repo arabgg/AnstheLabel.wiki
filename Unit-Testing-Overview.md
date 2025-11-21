@@ -263,8 +263,6 @@ Customer (Landing & Checkout) | ⚠️ Fail
 </li>
 </ol>
 <hr>
-<blockquote>
-<p>📌 Dokumen ini siap digunakan di GitHub Wiki. Jika ingin ditambahkan kolom <em>severity</em>, <em>root cause</em>, atau <em>link ke issue</em>, silakan beri tahu.</p>
-</blockquote></body></html><!--EndFragment-->
+<blockquote></blockquote></body></html><!--EndFragment-->
 </body>
 </html>
