@@ -205,7 +205,7 @@ Customer (Landing & Checkout) | ⚠️ Fail
 </li>
 </ul>
 <hr>
-<h3>🛒 Customer (Frontend &amp; Checkout)</h3>
+<h3>🛒 Customer (Checkout)</h3>
 <ul>
 <li>
 <p>melihat homepage</p>
